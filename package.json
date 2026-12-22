@@ -1,0 +1,80 @@
+{
+  "name": "nestjs-webhooks-pro",
+  "version": "0.1.0",
+  "description": "Zero-dependency Inbound Webhook Verification & Outbound Signed Webhook Delivery engine for NestJS (Express & Fastify) — Stripe/GitHub/Shopify/HMAC verification, replay & dedupe protection, dual-secret rotation, retry backoff, and circuit breaker.",
+  "keywords": [
+    "nestjs",
+    "webhooks",
+    "webhook",
+    "hmac",
+    "signature",
+    "stripe",
+    "github",
+    "shopify",
+    "circuit-breaker",
+    "retry",
+    "express",
+    "fastify",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "rezasalehidev <rezasalehidev@gmail.com>",
+  "homepage": "https://github.com/rezasalehidev/nestjs-webhooks-pro#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rezasalehidev/nestjs-webhooks-pro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rezasalehidev/nestjs-webhooks-pro/issues"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "pnpm run clean && pnpm run typecheck && pnpm run test && pnpm run build"
+  },
+  "peerDependencies": {
+    "@nestjs/common": ">=10.0.0",
+    "@nestjs/core": ">=10.0.0",
+    "rxjs": ">=7.5.0"
+  },
+  "devDependencies": {
+    "@nestjs/common": "^11.0.12",
+    "@nestjs/core": "^11.0.12",
+    "@nestjs/platform-express": "^11.0.12",
+    "@nestjs/testing": "^11.0.12",
+    "@types/node": "^22.10.0",
+    "@types/supertest": "^6.0.2",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "supertest": "^7.0.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
